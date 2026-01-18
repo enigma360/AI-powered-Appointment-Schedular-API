@@ -1,0 +1,226 @@
+{
+  "info": {
+    "name": "AI Appointment Scheduler API",
+    "description": "Complete API collection for AI-Powered Appointment Scheduler Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Step 1 - OCR (Text)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book dentist next Friday at 3pm",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step1/ocr",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step1", "ocr"]
+        }
+      }
+    },
+    {
+      "name": "Step 1 - OCR (Image)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "/path/to/your/image.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step1/ocr",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step1", "ocr"]
+        }
+      }
+    },
+    {
+      "name": "Step 2 - Entity Extraction",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book dentist next Friday at 3pm",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step2/extract",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step2", "extract"]
+        }
+      }
+    },
+    {
+      "name": "Step 3 - Normalization",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book dentist next Friday at 3pm",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step3/normalize",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step3", "normalize"]
+        }
+      }
+    },
+    {
+      "name": "Step 4 - Final Appointment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book dentist next Friday at 3pm",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step4/appointment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step4", "appointment"]
+        }
+      }
+    },
+    {
+      "name": "Full Pipeline",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book dentist next Friday at 3pm",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/full-pipeline",
+          "host": ["{{base_url}}"],
+          "path": ["api", "full-pipeline"]
+        }
+      }
+    },
+    {
+      "name": "Test - Cardiology Appointment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Need cardiology appointment tomorrow 10:30 AM",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step4/appointment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step4", "appointment"]
+        }
+      }
+    },
+    {
+      "name": "Test - Ambiguous Input (Clarification)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "book doctor",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step4/appointment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step4", "appointment"]
+        }
+      }
+    },
+    {
+      "name": "Test - Pediatrics Next Week",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "text",
+              "value": "Book pediatrician next Monday 2pm for my child",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/step4/appointment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "step4", "appointment"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

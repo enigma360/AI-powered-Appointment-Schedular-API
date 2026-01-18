@@ -1,0 +1,24 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# OCR
+easyocr==1.7.0
+Pillow==10.2.0
+
+# AI/LLM (Groq - Free Tier)
+groq==0.4.2
+
+# Date/Time Processing
+python-dateutil==2.8.2
+pytz==2024.1
+
+# Utilities
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+
+# Development
+pytest==7.4.3
+httpx==0.26.0
